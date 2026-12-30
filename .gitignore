@@ -1,0 +1,8 @@
+config.bzg
+cert/*.pem
+cert/*.key
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+.vscode/

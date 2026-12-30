@@ -3,57 +3,67 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Video call and chat</title>
-  <style>
-    :root { font-family: system-ui, sans-serif; color: #172033; background: #f2f5fa; }
-    body { max-width: 90rem; margin: auto; padding: 1.5rem; }
-    h1 { margin: 0 0 .4rem; }
-    h2 { font-size: 1.1rem; margin: 0; }
-    p { color: #526179; }
-    button, .button { padding: .7rem 1rem; border: 0; border-radius: .5rem; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
-    button:disabled { opacity: .5; cursor: default; }
-    .primary { color: white; background: #1d4ed8; }
-    .secondary { color: #172033; background: #dbe3ee; }
-    .controls, .header, .login-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
-    .header { justify-content: space-between; }
-    .layout { display: grid; grid-template-columns: minmax(0, 3fr) minmax(15rem, 1fr); gap: 1rem; margin-top: 1rem; }
-    .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
-    figure { margin: 0; background: #172033; border-radius: .75rem; overflow: hidden; }
-    video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #111827; }
-    figcaption { color: white; padding: .7rem 1rem; }
-    .person { display: flex; align-items: center; gap: .6rem; }
-    .avatar { position: relative; width: 2rem; height: 2rem; border-radius: 50%; display: inline-grid; place-items: center; flex: none; background: #dbe3ee; color: #172033; font-weight: 700; overflow: hidden; }
-    .avatar img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
-    .controls { margin-top: 1rem; }
-    .chat { background: white; border: 1px solid #dfe5ef; border-radius: .75rem; padding: 1rem; display: flex; flex-direction: column; min-height: 22rem; }
-    #chat-log { flex: 1; overflow-y: auto; max-height: 24rem; overflow-wrap: anywhere; }
-    .chat-entry { display: flex; align-items: flex-start; gap: .5rem; margin: .9rem 0; }
-    .chat-entry p { margin: .2rem 0 0; color: #172033; white-space: pre-wrap; }
-    #chat-form { display: flex; gap: .5rem; }
-    #chat-input { flex: 1; min-width: 0; padding: .7rem; border: 1px solid #b8c5d6; border-radius: .5rem; font: inherit; }
-    #error { color: #b42318; }
-    [hidden] { display: none !important; }
-    @media (max-width: 700px) { .layout { grid-template-columns: 1fr; } }
-  </style>
+  <title>Huddle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b1830;--panel:#262241;--line:#3c3761;--ink:#f3f1fb;--dim:#b7b1d6;--mint:#6fe3c1;--stop:#ff6b7a;font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);background:var(--bg);color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;min-height:100vh}[hidden]{display:none!important}
+h1,h2,p{margin:0}button,.button,input{font:inherit;border-radius:999px;border:1px solid var(--line);padding:.7rem 1.1rem}
+button,.button{background:var(--panel);color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none;text-align:center}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.primary{background:var(--mint);color:#10261f;border-color:var(--mint)}
+#login{min-height:100vh;display:grid;grid-template-columns:1.3fr 1fr}
+.hero{display:flex;flex-direction:column;justify-content:center;padding:8vw}
+.hero h1{font-size:clamp(3rem,9vw,7rem);line-height:.95;letter-spacing:-.03em}.hero p{color:var(--dim);font-size:1.2rem;margin-top:1rem;max-width:30ch}
+.login-actions{background:var(--panel);display:flex;flex-direction:column;justify-content:center;gap:.8rem;padding:3rem}
+.login-actions h2{margin-bottom:.5rem}
+.header{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.8rem 1.2rem;border-bottom:1px solid var(--line)}
+.header h1{font-size:1.4rem}.tools{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+#identity{display:flex;align-items:center;gap:.5rem;color:var(--dim)}
+.layout{display:grid;grid-template-columns:1fr 20rem;height:calc(100vh - 4.5rem)}
+.stage{display:flex;flex-direction:column;gap:.8rem;padding:1rem;min-height:0;min-width:0}
+.videos{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.8rem;align-content:center}
+figure{margin:0;position:relative;aspect-ratio:16/9;background:var(--panel);border-radius:1.2rem;overflow:hidden}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#local{transform:scaleX(-1)}
+figcaption{position:absolute;left:.6rem;bottom:.6rem;display:flex;align-items:center;gap:.5rem;background:#1b1830d9;padding:.3rem .8rem .3rem .4rem;border-radius:999px}
+.avatar{position:relative;width:2rem;height:2rem;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:#10261f;font-weight:700;overflow:hidden}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.big{position:absolute;inset:0;margin:auto;width:5rem;height:5rem;font-size:2rem}
+video:not(.live){visibility:hidden}.cam-off video{visibility:hidden}
+.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem}
+#video-toggle::before{content:"📷 "}#audio-toggle::before{content:"🎙️ "}
+#video-toggle[aria-pressed=false],#audio-toggle[aria-pressed=false],#leave:enabled{background:var(--stop);border-color:var(--stop);color:#2b080c}
+#video-toggle[aria-pressed=false]::before{content:"🚫 "}#audio-toggle[aria-pressed=false]::before{content:"🔇 "}
+#status{text-align:center;color:var(--dim)}
+.chat{display:flex;flex-direction:column;min-height:0;background:var(--panel);padding:1rem;gap:.8rem}
+#chat-log{flex:1;overflow-y:auto;overflow-wrap:anywhere}#chat-log:empty::after{content:"No messages yet. Say hi once someone joins.";color:var(--dim)}
+.chat-entry{display:flex;gap:.5rem;margin:.7rem 0;align-items:flex-end}
+.chat-entry>div{background:var(--bg);padding:.5rem .8rem;border-radius:1rem 1rem 1rem .2rem;max-width:80%}
+.chat-entry p{white-space:pre-wrap}.mine{flex-direction:row-reverse}.mine>div{background:#2f5a50;border-radius:1rem 1rem .2rem 1rem}
+#chat-form{display:flex;gap:.4rem}#chat-input{flex:1;min-width:0;background:var(--bg);color:var(--ink)}
+#chat-open{display:none}#session-status,#error{position:fixed;top:1rem;left:50%;translate:-50%;background:var(--panel);padding:.7rem 1.2rem;border-radius:999px;z-index:9}#error{color:var(--stop)}
+@media(max-width:750px){#login{grid-template-columns:1fr}.layout{grid-template-columns:1fr;height:auto}#chat-open{display:block}#identity{font-size:.85rem}
+.chat{display:none;position:fixed;inset:30% 0 0;border-radius:1.2rem 1.2rem 0 0;z-index:5}.chat.open{display:flex}}
+</style>
 </head>
 <body>
   <section id="login" hidden>
-    <h1>Video call and chat</h1>
-    <p>Sign in to join the group call.</p>
+    <div class="hero"><h1>Huddle</h1><p>Video call and chat for your group, up to eight people.</p></div>
     <div class="login-actions">
+      <h2>Sign in to join</h2>
       <a class="button primary" href="/login/google">Continue with Google</a>
-      <a class="button secondary" href="/login/github">Continue with GitHub</a>
+      <a class="button" href="/login/github">Continue with GitHub</a>
     </div>
   </section>
   <main id="app" hidden>
     <div class="header">
-      <div><h1>Video call and chat</h1><p id="identity"></p></div>
-      <button id="logout" class="secondary" type="button">Log out</button>
+      <h1>Huddle</h1>
+      <div class="tools"><p id="identity"></p><button id="chat-open" type="button">Chat</button><button id="logout" type="button">Log out</button></div>
     </div>
     <div class="layout">
-      <section aria-label="Video call">
+      <section class="stage" aria-label="Video call">
         <div class="videos" id="videos">
-          <figure><video id="local" autoplay muted playsinline></video><figcaption>You</figcaption></figure>
+          <figure class="cam-off"><video id="local" class="live" autoplay muted playsinline></video><figcaption>You</figcaption></figure>
         </div>
         <div class="controls">
           <button id="join" class="primary" type="button">Join call</button>
@@ -132,7 +142,7 @@
     }
     function addChat(user, text) {
       const entry = document.createElement("div");
-      entry.className = "chat-entry";
+      entry.className = user === selfUser ? "chat-entry mine" : "chat-entry";
       const content = document.createElement("div");
       const name = document.createElement("strong");
       name.textContent = user.name;
@@ -165,7 +175,9 @@
       const name = document.createElement("span");
       name.textContent = user.name;
       caption.append(avatar(user), name);
-      tile.append(video, caption);
+      const fallback = avatar(user);
+      fallback.classList.add("big");
+      tile.append(fallback, video, caption);
       videos.appendChild(tile);
       const participant = { id, user, tile, video, peer: null, candidates: [] };
       participants.set(id, participant);
@@ -186,6 +198,7 @@
       if (stream) stream.getTracks().forEach(track => track.stop());
       stream = null;
       localVideo.srcObject = null;
+      localVideo.parentElement.classList.add("cam-off");
       join.disabled = false;
       leave.disabled = true;
       videoToggle.disabled = false;
@@ -219,6 +232,7 @@
         if (participant.peer === current) {
           incoming.addTrack(event.track);
           participant.video.srcObject = incoming;
+          if (event.track.kind === "video") event.track.onunmute = () => participant.video.classList.add("live");
         }
       };
       current.onconnectionstatechange = () => {
@@ -309,6 +323,7 @@
         }
         stream = acquired;
         localVideo.srcObject = stream;
+        localVideo.parentElement.classList.toggle("cam-off", !enabled.video);
         videoToggle.disabled = false;
         audioToggle.disabled = false;
         socket = new WebSocket(`${location.protocol === "https:" ? "wss:" : "ws:"}//${location.host}/signal`);
@@ -356,6 +371,7 @@
           if (track) track.enabled = desired;
         }
         enabled[kind] = desired;
+        if (kind === "video" && stream) localVideo.parentElement.classList.toggle("cam-off", !desired);
         button.setAttribute("aria-pressed", String(desired));
         button.textContent = `${kind === "video" ? "Camera" : "Microphone"} ${desired ? "on" : "off"}`;
       } catch (error) {
@@ -396,6 +412,7 @@
         setStatus("Could not send message. Please rejoin the call.");
       }
     });
+    document.getElementById("chat-open").addEventListener("click", () => document.querySelector(".chat").classList.toggle("open"));
     document.getElementById("logout").addEventListener("click", async () => {
       try {
         const response = await fetch("/logout", { method: "POST" });
@@ -424,6 +441,13 @@
         if (!response.ok) throw new Error("Session request failed");
         const user = await response.json();
         document.getElementById("identity").textContent = `Signed in as ${user.name || user.login || user.email || "user"}`;
+        const me = { name: user.name || user.login || "You", picture: user.picture || user.avatar_url };
+        document.getElementById("identity").prepend(avatar(me));
+        if (!localVideo.parentElement.querySelector(".big")) {
+          const big = avatar(me);
+          big.classList.add("big");
+          localVideo.parentElement.prepend(big);
+        }
         login.hidden = true;
         app.hidden = false;
       } catch (error) {
