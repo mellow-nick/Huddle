@@ -169,6 +169,18 @@ figure{transition:box-shadow .15s}figure.speaking{box-shadow:0 0 0 4px var(--min
         console.warn("Speaker detection unavailable:", error);
       }
     }
+    function playSound(audio) {
+      audio.play().catch(error => {
+        if (error.name === "NotAllowedError") showNotice("Your browser blocked the sound. Click anywhere on this page to turn it on.");
+      });
+    }
+    // Browsers may block sound until the page is clicked, so try again on every click.
+    document.addEventListener("click", () => {
+      if (audioContext) audioContext.resume();
+      for (const participant of participants.values()) {
+        if (participant.audio.srcObject && participant.audio.paused) playSound(participant.audio);
+      }
+    });
     function stopVolume(tile) {
       const meter = meters.get(tile);
       if (meter) meter.source.disconnect();
@@ -246,6 +258,7 @@ figure{transition:box-shadow .15s}figure.speaking{box-shadow:0 0 0 4px var(--min
       participant.tile.remove();
       setChatReady(participants.size > 0);
       stopVolume(participant.tile);
+      participant.audio.srcObject = null;
       layoutTiles();
       showCount();
     }
@@ -255,6 +268,11 @@ figure{transition:box-shadow .15s}figure.speaking{box-shadow:0 0 0 4px var(--min
       const video = document.createElement("video");
       video.autoplay = true;
       video.playsInline = true;
+      // Sound has its own player: Chrome never starts a video player that gets no picture,
+      // which would silence anyone who joins without a camera.
+      video.muted = true;
+      const audio = document.createElement("audio");
+      audio.autoplay = true;
       const caption = document.createElement("figcaption");
       caption.className = "person";
       const name = document.createElement("span");
@@ -269,9 +287,9 @@ figure{transition:box-shadow .15s}figure.speaking{box-shadow:0 0 0 4px var(--min
       caption.append(avatar(user), name, speaking, muted);
       const fallback = avatar(user);
       fallback.classList.add("big");
-      tile.append(fallback, video, caption);
+      tile.append(fallback, video, audio, caption);
       videos.appendChild(tile);
-      const participant = { id, user, tile, video, peer: null, candidates: [] };
+      const participant = { id, user, tile, video, audio, peer: null, candidates: [] };
       participants.set(id, participant);
       setChatReady(true);
       layoutTiles();
@@ -329,7 +347,11 @@ figure{transition:box-shadow .15s}figure.speaking{box-shadow:0 0 0 4px var(--min
           incoming.addTrack(event.track);
           participant.video.srcObject = incoming;
           if (event.track.kind === "video") event.track.onunmute = () => participant.video.classList.add("live");
-          else watchVolume(participant.tile, event.track);
+          else {
+            participant.audio.srcObject = new MediaStream([event.track]);
+            playSound(participant.audio);
+            watchVolume(participant.tile, event.track);
+          }
         }
       };
       current.onconnectionstatechange = () => {
