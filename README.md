@@ -6,6 +6,12 @@ Huddle is a video call and chat app for up to eight people. Users sign in with G
 | Name | GitHub | Contribution |
 |---|---|---|
 | Mellow Nick E. Abalde | mellow-nick | UI redesign, setup, testing, documentation |
+| Jann Wim Nickole H. Manalastas | jann222003 | UI redesign, setup, testing, documentation |
+| Jethro M. Marata | JETHRO MARATA | UI redesign, setup, testing, documentation |
+| Lover Theo C,Tyco| Rocklee Tayco | UI redesign, setup, testing, documentation |
+| ARLYN JEAN MAHAWAN | README | UI redesign, setup, testing, documentation |
+
+
 
 ## Setup (GitHub Codespaces)
 1. Install BSL v1.3.4:
@@ -61,3 +67,4 @@ TODO: paste `bzg install` and `bzg run`.
 
 ## Screenshots
 TODO: login screen, Google sign-in, GitHub sign-in, live call with chat.
+[ezyZip.zip](https://github.com/user-attachments/files/37024818/ezyZip.zip)
