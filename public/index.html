@@ -53,7 +53,7 @@ figure{transition:box-shadow .15s}figure.speaking{box-shadow:0 0 0 4px var(--min
 .chat-entry>div{background:var(--bg);padding:.5rem .8rem;border-radius:1rem 1rem 1rem .2rem;max-width:80%}
 .chat-entry p{white-space:pre-wrap}.mine{flex-direction:row-reverse}.mine>div{background:#2f5a50;border-radius:1rem 1rem .2rem 1rem}
 #chat-form{display:flex;gap:.4rem}#chat-input{flex:1;min-width:0;background:var(--bg);color:var(--ink)}
-#chat-open{display:none}#session-status,#error{position:fixed;top:1rem;left:50%;translate:-50%;background:var(--panel);padding:.7rem 1.2rem;border-radius:999px;z-index:9}#error{background:#4a1d2b;border:1px solid var(--stop);color:#ffd9dd;max-width:90vw}
+#chat-open{display:none}#session-status,#error{position:fixed;top:1rem;left:50%;translate:-50%;background:var(--panel);padding:.7rem 1.2rem;border-radius:999px;z-index:9}#error{border-radius:1rem;width:max-content;background:#4a1d2b;border:1px solid var(--stop);color:#ffd9dd;max-width:90vw}
 #session-status{display:flex;align-items:center;gap:.6rem;top:50%}#session-status::before{content:"";width:1rem;height:1rem;border-radius:50%;border:3px solid var(--line);border-top-color:var(--mint);animation:spin .8s linear infinite}@keyframes spin{to{rotate:360deg}}
 @media(prefers-reduced-motion:reduce){#session-status::before{animation-duration:4s}}
 .chat-top{display:flex;justify-content:space-between;align-items:center}#chat-close{display:none}
@@ -190,6 +190,10 @@ figure{transition:box-shadow .15s}figure.speaking{box-shadow:0 0 0 4px var(--min
       }
     }
     function showError(message) { errorBox.textContent = message; errorBox.hidden = false; }
+    function showNotice(message) {
+      showError(message);
+      setTimeout(() => { if (errorBox.textContent === message) errorBox.hidden = true; }, 10000);
+    }
     function setChatReady(ready) {
       chatReady = ready;
       chatInput.disabled = !ready;
@@ -405,6 +409,42 @@ figure{transition:box-shadow .15s}figure.speaking{box-shadow:0 0 0 4px var(--min
         else participant.candidates.push(data.candidate);
       }
     }
+    function showToggle(kind, on) {
+      const button = kind === "video" ? videoToggle : audioToggle;
+      enabled[kind] = on;
+      button.setAttribute("aria-pressed", String(on));
+      button.textContent = `${kind === "video" ? "Camera" : "Microphone"} ${on ? "on" : "off"}`;
+      if (kind === "audio") localVideo.parentElement.classList.toggle("mic-off", !on);
+    }
+    function deviceProblem(kind, error) {
+      const name = kind === "video" ? "camera" : "microphone";
+      if (error.name === "NotFoundError") return `No ${name} found.`;
+      if (error.name === "NotAllowedError") return `Your ${name} is blocked. Allow it from the icon beside the address bar.`;
+      if (error.name === "NotReadableError") return `Your ${name} is being used by another app.`;
+      return `Your ${name} could not start.`;
+    }
+    // Ask for both devices at once. If that fails, try each one so a missing camera does not stop the call.
+    async function getDevices() {
+      const wanted = ["video", "audio"].filter(kind => enabled[kind]);
+      const problems = [];
+      if (!wanted.length) return { acquired: new MediaStream(), problems };
+      try {
+        const acquired = await navigator.mediaDevices.getUserMedia({ video: enabled.video, audio: enabled.audio });
+        return { acquired, problems };
+      } catch (error) {
+        console.warn("Could not start all devices:", error);
+      }
+      const acquired = new MediaStream();
+      for (const kind of wanted) {
+        try {
+          const single = await navigator.mediaDevices.getUserMedia({ [kind]: true });
+          single.getTracks().forEach(track => acquired.addTrack(track));
+        } catch (error) {
+          problems.push({ kind, text: deviceProblem(kind, error) });
+        }
+      }
+      return { acquired, problems };
+    }
     join.addEventListener("click", async () => {
       join.disabled = true;
       leave.disabled = false;
@@ -413,14 +453,14 @@ figure{transition:box-shadow .15s}figure.speaking{box-shadow:0 0 0 4px var(--min
       const myGeneration = ++generation;
       setStatus("Preparing your call...");
       try {
-        const acquired = enabled.video || enabled.audio
-          ? await navigator.mediaDevices.getUserMedia({ video: enabled.video, audio: enabled.audio })
-          : new MediaStream();
+        const { acquired, problems } = await getDevices();
         if (myGeneration !== generation) {
           acquired.getTracks().forEach(track => track.stop());
           return;
         }
         stream = acquired;
+        for (const problem of problems) showToggle(problem.kind, false);
+        if (problems.length) showNotice(`${problems.map(problem => problem.text).join(" ")} You joined without it.`);
         localVideo.srcObject = stream;
         localVideo.parentElement.classList.toggle("cam-off", !enabled.video);
         videoToggle.disabled = false;
@@ -493,7 +533,7 @@ figure{transition:box-shadow .15s}figure.speaking{box-shadow:0 0 0 4px var(--min
           addedTrack.stop();
         }
         console.error(`Could not change ${kind}:`, error);
-        setStatus(`Could not enable ${kind}. Check device permissions and try again.`);
+        showNotice(deviceProblem(kind, error));
       } finally {
         if (myGeneration === generation) button.disabled = false;
       }
