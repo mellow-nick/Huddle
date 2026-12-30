@@ -63,6 +63,43 @@ figure{transition:box-shadow .15s}figure.speaking{box-shadow:0 0 0 4px var(--min
 .layout{grid-template-columns:minmax(0,1fr)}.stage{padding:.6rem}.controls button{font-size:0;gap:0;padding:.9rem}.controls button::before{width:1.5rem;height:1.5rem}
 #chat-open,#chat-close{display:block}.chat{display:none;position:fixed;inset:25% 0 0;border-radius:1.2rem 1.2rem 0 0;z-index:5;box-shadow:0 -1rem 3rem #000a}.chat.open{display:flex}}
 </style>
+<style>
+/* Spatial glass theme. Delete this block to return to the old look. */
+:root{--bg:rgba(0,0,0,.28);--panel:rgba(72,62,52,.5);--line:rgba(255,255,255,.26);--ink:#fff;--dim:#ece5dc;--mint:#fff;--glass:blur(30px) saturate(1.4);--shadow:0 20px 50px rgba(0,0,0,.3);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;background:#4a3f34}
+body{background:radial-gradient(ellipse 34% 26% at 50% 0,#fffaf0 30%,transparent 100%),radial-gradient(circle at 8% 78%,#7c8a5c 0,transparent 32%),radial-gradient(circle at 92% 70%,#a9713f 0,transparent 34%),linear-gradient(#a89884 0,#6f604f 45%,#1d1916) fixed}
+.header,.chat,.stage,.controls,.login-actions,#session-status{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass)}
+#app{padding:1rem;gap:1rem}
+.header{width:min(100%,56rem);align-self:center;border-radius:999px;padding:.5rem .6rem .5rem 1.4rem}
+.header h1{font-size:1.2rem}
+.layout{gap:1rem}
+.stage{border-radius:2rem}
+.chat{border-radius:1.6rem;padding:1.2rem}
+figure{background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(0,0,0,.35));border:1px solid var(--line);border-radius:1.4rem}
+figcaption{background:rgba(40,34,28,.55);-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass)}
+.avatar,.provider{color:#2b241d}
+button,.button{background:rgba(255,255,255,.14)}
+button:hover:enabled{filter:brightness(1.15)}
+input{border-color:var(--line)}
+input::placeholder{color:var(--dim)}
+.primary,.controls .primary{background:#fff;border-color:#fff;color:#2b241d}
+.controls{border-radius:999px}
+.controls button{background:rgba(255,255,255,.14);border-color:transparent}
+.controls .primary{background:#fff}
+.chat-entry>div{background:var(--bg)}
+.mine>div{background:rgba(255,255,255,.26)}
+#login{gap:1rem;padding:1rem}
+.login-actions{border-radius:2rem}
+.brand-mark i{background:var(--panel)}
+.brand-mark i:nth-child(2){background:#fff}
+#error{background:#5a2230}
+@media(max-width:750px){
+#app{padding:.5rem;gap:.5rem}
+.header{border-radius:1.5rem;padding:.6rem .8rem}
+.stage{border-radius:1.4rem}
+.chat{border-radius:1.6rem 1.6rem 0 0;background:rgba(60,52,44,.85)}
+.controls{border-radius:2rem}
+}
+</style>
 </head>
 <body>
   <section id="login" hidden>
