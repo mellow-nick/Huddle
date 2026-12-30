@@ -16,13 +16,16 @@ button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(
 .hero{display:flex;flex-direction:column;justify-content:center;padding:8vw}
 .hero h1{font-size:clamp(3rem,9vw,7rem);line-height:.95;letter-spacing:-.03em}.hero p{color:var(--dim);font-size:1.2rem;margin-top:1rem;max-width:30ch}
 .login-actions{background:var(--panel);display:flex;flex-direction:column;justify-content:center;gap:.8rem;padding:3rem}
-.login-actions h2{margin-bottom:.5rem}
+.login-actions h2{margin-bottom:.5rem}.login-actions .button{display:flex;align-items:center;justify-content:center;gap:.7rem;border-radius:1rem;padding:1rem}
+.login-actions .button:not(.primary){background:var(--bg)}.login-actions .button:hover{filter:brightness(1.12)}
+.provider{width:1.7rem;height:1.7rem;flex:none;display:grid;place-items:center;border-radius:50%;background:#fff;color:#1b1830;font-weight:700}.provider svg{width:1.1rem}
+.hint{color:var(--dim);font-size:.95rem}.brand-mark{display:flex;gap:.6rem;margin-bottom:2rem}.brand-mark i{width:3.4rem;height:2.4rem;border-radius:.8rem;background:var(--panel);border:2px solid var(--line)}.brand-mark i:nth-child(2){background:var(--mint);border-color:var(--mint)}
 .header{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.8rem 1.2rem;border-bottom:1px solid var(--line)}
 .header h1{font-size:1.4rem}.tools{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
 #identity{display:flex;align-items:center;gap:.5rem;color:var(--dim)}
-.layout{display:grid;grid-template-columns:1fr 20rem;height:calc(100vh - 4.5rem)}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column}.layout{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 20rem;grid-template-rows:minmax(0,1fr)}
 .stage{display:flex;flex-direction:column;gap:.8rem;padding:1rem;min-height:0;min-width:0}
-.videos{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.8rem;align-content:center}
+.videos{flex:1;min-height:0;overflow:hidden;padding:4px;display:flex;flex-wrap:wrap;gap:12px;align-content:center;justify-content:center}figure{width:var(--tile,100%)}
 figure{margin:0;position:relative;aspect-ratio:16/9;background:var(--panel);border-radius:1.2rem;overflow:hidden}
 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#local{transform:scaleX(-1)}
 figcaption{position:absolute;left:.6rem;bottom:.6rem;display:flex;align-items:center;gap:.5rem;background:#1b1830d9;padding:.3rem .8rem .3rem .4rem;border-radius:999px}
@@ -30,40 +33,57 @@ figcaption{position:absolute;left:.6rem;bottom:.6rem;display:flex;align-items:ce
 .avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .big{position:absolute;inset:0;margin:auto;width:5rem;height:5rem;font-size:2rem}
 video:not(.live){visibility:hidden}.cam-off video{visibility:hidden}
-.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem}
-#video-toggle::before{content:"📷 "}#audio-toggle::before{content:"🎙️ "}
+.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem;align-self:center;background:var(--panel);border:1px solid var(--line);border-radius:2rem;padding:.6rem;box-shadow:0 .6rem 2rem #0006}.controls button{background:var(--bg)}.controls .primary{background:var(--mint)}
+.controls button{display:inline-flex;align-items:center;gap:.5rem}
+.controls button::before,.muted-mark{content:"";width:1.2rem;height:1.2rem;flex:none;background:currentColor;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
+#join{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5z'/%3E%3C/svg%3E")}
+#leave{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 4H5v16h5M14 8l4 4-4 4M18 12H9'/%3E%3C/svg%3E")}
+#video-toggle{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7h11v10H3zM14 11l7-4v10l-7-4'/%3E%3C/svg%3E")}
+#audio-toggle{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h6v10H9zM5 11a7 7 0 0 0 14 0M12 18v3'/%3E%3C/svg%3E")}
 #video-toggle[aria-pressed=false],#audio-toggle[aria-pressed=false],#leave:enabled{background:var(--stop);border-color:var(--stop);color:#2b080c}
-#video-toggle[aria-pressed=false]::before{content:"🚫 "}#audio-toggle[aria-pressed=false]::before{content:"🔇 "}
-#status{text-align:center;color:var(--dim)}
+#video-toggle[aria-pressed=false]{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7h11v10H3zM14 11l7-4v10l-7-4'/%3E%3Cpath d='M3 3l18 18'/%3E%3C/svg%3E")}
+#audio-toggle[aria-pressed=false],.muted-mark{--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h6v10H9zM5 11a7 7 0 0 0 14 0M12 18v3'/%3E%3Cpath d='M3 3l18 18'/%3E%3C/svg%3E")}
+.muted-mark{display:none;color:var(--stop);width:1rem;height:1rem}.mic-off .muted-mark{display:block}
+figure{transition:box-shadow .15s}figure.speaking{box-shadow:0 0 0 4px var(--mint)}
+.badge{display:none;font-size:.75rem;font-weight:700;color:var(--mint)}.speaking .badge{display:inline}
+#status{color:var(--dim);flex:1;min-width:0;text-align:center}#status::before{content:"";display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:var(--line);margin-right:.5rem}.in-call #status::before{background:var(--mint)}
 .chat{display:flex;flex-direction:column;min-height:0;background:var(--panel);padding:1rem;gap:.8rem}
 #chat-log{flex:1;overflow-y:auto;overflow-wrap:anywhere}#chat-log:empty::after{content:"No messages yet. Say hi once someone joins.";color:var(--dim)}
 .chat-entry{display:flex;gap:.5rem;margin:.7rem 0;align-items:flex-end}
 .chat-entry>div{background:var(--bg);padding:.5rem .8rem;border-radius:1rem 1rem 1rem .2rem;max-width:80%}
 .chat-entry p{white-space:pre-wrap}.mine{flex-direction:row-reverse}.mine>div{background:#2f5a50;border-radius:1rem 1rem .2rem 1rem}
 #chat-form{display:flex;gap:.4rem}#chat-input{flex:1;min-width:0;background:var(--bg);color:var(--ink)}
-#chat-open{display:none}#session-status,#error{position:fixed;top:1rem;left:50%;translate:-50%;background:var(--panel);padding:.7rem 1.2rem;border-radius:999px;z-index:9}#error{color:var(--stop)}
-@media(max-width:750px){#login{grid-template-columns:1fr}.layout{grid-template-columns:1fr;height:auto}#chat-open{display:block}#identity{font-size:.85rem}
-.chat{display:none;position:fixed;inset:30% 0 0;border-radius:1.2rem 1.2rem 0 0;z-index:5}.chat.open{display:flex}}
+#chat-open{display:none}#session-status,#error{position:fixed;top:1rem;left:50%;translate:-50%;background:var(--panel);padding:.7rem 1.2rem;border-radius:999px;z-index:9}#error{background:#4a1d2b;border:1px solid var(--stop);color:#ffd9dd;max-width:90vw}
+#session-status{display:flex;align-items:center;gap:.6rem;top:50%}#session-status::before{content:"";width:1rem;height:1rem;border-radius:50%;border:3px solid var(--line);border-top-color:var(--mint);animation:spin .8s linear infinite}@keyframes spin{to{rotate:360deg}}
+@media(prefers-reduced-motion:reduce){#session-status::before{animation-duration:4s}}
+.chat-top{display:flex;justify-content:space-between;align-items:center}#chat-close{display:none}
+#chat-open[data-unread]::after{content:attr(data-unread);margin-left:.4rem;background:var(--mint);color:#10261f;border-radius:999px;padding:.05rem .45rem;font-size:.8rem}
+@media(max-width:750px){#login{grid-template-columns:1fr;grid-template-rows:1fr auto}.login-actions{padding:2rem;border-radius:1.5rem 1.5rem 0 0}
+.header{flex-wrap:wrap;padding:.6rem .8rem}#status{order:3;flex-basis:100%;font-size:.9rem}#identity .who{display:none}
+.layout{grid-template-columns:minmax(0,1fr)}.stage{padding:.6rem}.controls button{font-size:0;gap:0;padding:.9rem}.controls button::before{width:1.5rem;height:1.5rem}
+#chat-open,#chat-close{display:block}.chat{display:none;position:fixed;inset:25% 0 0;border-radius:1.2rem 1.2rem 0 0;z-index:5;box-shadow:0 -1rem 3rem #000a}.chat.open{display:flex}}
 </style>
 </head>
 <body>
   <section id="login" hidden>
-    <div class="hero"><h1>Huddle</h1><p>Video call and chat for your group, up to eight people.</p></div>
+    <div class="hero"><div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></div><h1>Huddle</h1><p>Video call and chat for your group, up to eight people.</p></div>
     <div class="login-actions">
       <h2>Sign in to join</h2>
-      <a class="button primary" href="/login/google">Continue with Google</a>
-      <a class="button" href="/login/github">Continue with GitHub</a>
+      <a class="button primary" href="/login/google"><span class="provider" aria-hidden="true">G</span>Continue with Google</a>
+      <a class="button" href="/login/github"><span class="provider" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 7.5v9M18 10.5c0 4-6 3-11 6"/></svg></span>Continue with GitHub</a>
+      <p class="hint">Others in the call see your name and profile picture.</p>
     </div>
   </section>
   <main id="app" hidden>
     <div class="header">
       <h1>Huddle</h1>
+      <p id="status" role="status">Ready to join.</p>
       <div class="tools"><p id="identity"></p><button id="chat-open" type="button">Chat</button><button id="logout" type="button">Log out</button></div>
     </div>
     <div class="layout">
       <section class="stage" aria-label="Video call">
         <div class="videos" id="videos">
-          <figure class="cam-off"><video id="local" class="live" autoplay muted playsinline></video><figcaption>You</figcaption></figure>
+          <figure class="cam-off"><video id="local" class="live" autoplay muted playsinline></video><figcaption><span>You</span><span class="badge">Speaking</span><span class="muted-mark" role="img" aria-label="Microphone off"></span></figcaption></figure>
         </div>
         <div class="controls">
           <button id="join" class="primary" type="button">Join call</button>
@@ -71,10 +91,9 @@ video:not(.live){visibility:hidden}.cam-off video{visibility:hidden}
           <button id="video-toggle" class="secondary" type="button" aria-pressed="true">Camera on</button>
           <button id="audio-toggle" class="secondary" type="button" aria-pressed="true">Microphone on</button>
         </div>
-        <p id="status" role="status">Ready to join.</p>
       </section>
       <aside class="chat" aria-label="Chat">
-        <h2>Chat</h2>
+        <div class="chat-top"><h2>Chat</h2><button id="chat-close" type="button">Close</button></div>
         <div id="chat-log" role="log" aria-live="polite"></div>
         <form id="chat-form">
           <input id="chat-input" aria-label="Message" maxlength="1000" placeholder="Write a message" disabled>
@@ -100,6 +119,8 @@ video:not(.live){visibility:hidden}.cam-off video{visibility:hidden}
     const chatInput = document.getElementById("chat-input");
     const chatSend = document.getElementById("chat-send");
     const chatLog = document.getElementById("chat-log");
+    const chatPanel = document.querySelector(".chat");
+    const chatOpen = document.getElementById("chat-open");
     const enabled = { video: true, audio: true };
     const iceServers = [{ urls: "stun:stun.l.google.com:19302" }];
 
@@ -113,6 +134,61 @@ video:not(.live){visibility:hidden}.cam-off video{visibility:hidden}
     let chatReady = false;
 
     function setStatus(message) { status.textContent = message; }
+    function showCount() {
+      const total = participants.size + 1;
+      setStatus(total === 1 ? "Only you are here. Waiting for others..." : `${total} people in the call`);
+    }
+    // Pick the column count that gives the largest 16:9 tiles for the space available.
+    function layoutTiles() {
+      const count = videos.children.length, gap = 12;
+      const width = videos.clientWidth - 8, height = videos.clientHeight - 8;
+      if (width <= 0 || height <= 0) return;
+      let best = 0;
+      for (let columns = 1; columns <= count; columns++) {
+        const rows = Math.ceil(count / columns);
+        best = Math.max(best, Math.min((width - gap * (columns - 1)) / columns,
+          (height - gap * (rows - 1)) / rows * 16 / 9));
+      }
+      videos.style.setProperty("--tile", `${Math.floor(best)}px`);
+    }
+    new ResizeObserver(layoutTiles).observe(videos);
+    // Active speaker: measure each stream's loudness and outline the tile.
+    let audioContext = null;
+    const meters = new Map();
+    function watchVolume(tile, track) {
+      try {
+        audioContext = audioContext || new AudioContext();
+        audioContext.resume();
+        stopVolume(tile);
+        const source = audioContext.createMediaStreamSource(new MediaStream([track]));
+        const analyser = audioContext.createAnalyser();
+        analyser.fftSize = 512;
+        source.connect(analyser);
+        meters.set(tile, { source, analyser, data: new Uint8Array(analyser.fftSize), last: 0 });
+      } catch (error) {
+        console.warn("Speaker detection unavailable:", error);
+      }
+    }
+    function stopVolume(tile) {
+      const meter = meters.get(tile);
+      if (meter) meter.source.disconnect();
+      meters.delete(tile);
+      tile.classList.remove("speaking");
+    }
+    setInterval(() => {
+      for (const [tile, meter] of meters) {
+        meter.analyser.getByteTimeDomainData(meter.data);
+        const loudest = meter.data.reduce((max, value) => Math.max(max, Math.abs(value - 128)), 0);
+        if (loudest > 8) meter.last = Date.now();
+        tile.classList.toggle("speaking", Date.now() - meter.last < 700 && !tile.classList.contains("mic-off"));
+      }
+    }, 150);
+    // Tell others whether our camera and mic are on, using the existing signal messages.
+    function sendState(id) {
+      if (socket && socket.readyState === WebSocket.OPEN) {
+        sendSignal(id, { type: "state", video: enabled.video ? "on" : "off", audio: enabled.audio ? "on" : "off" });
+      }
+    }
     function showError(message) { errorBox.textContent = message; errorBox.hidden = false; }
     function setChatReady(ready) {
       chatReady = ready;
@@ -152,6 +228,9 @@ video:not(.live){visibility:hidden}.cam-off video{visibility:hidden}
       entry.append(avatar(user), content);
       chatLog.appendChild(entry);
       chatLog.scrollTop = chatLog.scrollHeight;
+      if (user !== selfUser && chatOpen.offsetParent && !chatPanel.classList.contains("open")) {
+        chatOpen.dataset.unread = Number(chatOpen.dataset.unread || 0) + 1;
+      }
     }
     function removeParticipant(id) {
       const participant = participants.get(id);
@@ -162,7 +241,9 @@ video:not(.live){visibility:hidden}.cam-off video{visibility:hidden}
       if (current) current.close();
       participant.tile.remove();
       setChatReady(participants.size > 0);
-      setStatus(participants.size ? `${participants.size} participant(s) in the call.` : "Waiting for participants...");
+      stopVolume(participant.tile);
+      layoutTiles();
+      showCount();
     }
     function addParticipant(id, user) {
       if (participants.has(id)) return participants.get(id);
@@ -174,7 +255,14 @@ video:not(.live){visibility:hidden}.cam-off video{visibility:hidden}
       caption.className = "person";
       const name = document.createElement("span");
       name.textContent = user.name;
-      caption.append(avatar(user), name);
+      const speaking = document.createElement("span");
+      speaking.className = "badge";
+      speaking.textContent = "Speaking";
+      const muted = document.createElement("span");
+      muted.className = "muted-mark";
+      muted.setAttribute("role", "img");
+      muted.setAttribute("aria-label", "Microphone off");
+      caption.append(avatar(user), name, speaking, muted);
       const fallback = avatar(user);
       fallback.classList.add("big");
       tile.append(fallback, video, caption);
@@ -182,7 +270,9 @@ video:not(.live){visibility:hidden}.cam-off video{visibility:hidden}
       const participant = { id, user, tile, video, peer: null, candidates: [] };
       participants.set(id, participant);
       setChatReady(true);
-      setStatus(`${participants.size} participant(s) in the call.`);
+      layoutTiles();
+      showCount();
+      sendState(id);
       return participant;
     }
     function cleanup(message) {
@@ -198,6 +288,8 @@ video:not(.live){visibility:hidden}.cam-off video{visibility:hidden}
       if (stream) stream.getTracks().forEach(track => track.stop());
       stream = null;
       localVideo.srcObject = null;
+      stopVolume(localVideo.parentElement);
+      app.classList.remove("in-call");
       localVideo.parentElement.classList.add("cam-off");
       join.disabled = false;
       leave.disabled = true;
@@ -233,11 +325,12 @@ video:not(.live){visibility:hidden}.cam-off video{visibility:hidden}
           incoming.addTrack(event.track);
           participant.video.srcObject = incoming;
           if (event.track.kind === "video") event.track.onunmute = () => participant.video.classList.add("live");
+          else watchVolume(participant.tile, event.track);
         }
       };
       current.onconnectionstatechange = () => {
         if (participant.peer !== current) return;
-        if (current.connectionState === "connected") setStatus(`${participants.size} participant(s) in the call.`);
+        if (current.connectionState === "connected") showCount();
         if (current.connectionState === "failed") setStatus(`Connection to ${participant.user.name} failed. A TURN server may be required.`);
         if (current.connectionState === "disconnected") setStatus("Connection interrupted.");
       };
@@ -249,7 +342,8 @@ video:not(.live){visibility:hidden}.cam-off video{visibility:hidden}
       if (message.kind === "self") {
         selfId = message.id;
         selfUser = message.user;
-        setStatus("Waiting for participants...");
+        app.classList.add("in-call");
+        showCount();
         return;
       }
       if (message.kind === "left") {
@@ -277,6 +371,11 @@ video:not(.live){visibility:hidden}.cam-off video{visibility:hidden}
       const participant = participants.get(message.from);
       if (!participant || !message.data) return;
       const data = message.data;
+      if (data.type === "state") {
+        participant.tile.classList.toggle("cam-off", data.video === "off");
+        participant.tile.classList.toggle("mic-off", data.audio === "off");
+        return;
+      }
       if (data.type === "offer") {
         const current = createPeer(participant, true);
         await current.setRemoteDescription(data.description);
@@ -326,6 +425,7 @@ video:not(.live){visibility:hidden}.cam-off video{visibility:hidden}
         localVideo.parentElement.classList.toggle("cam-off", !enabled.video);
         videoToggle.disabled = false;
         audioToggle.disabled = false;
+        if (stream.getAudioTracks()[0]) watchVolume(localVideo.parentElement, stream.getAudioTracks()[0]);
         socket = new WebSocket(`${location.protocol === "https:" ? "wss:" : "ws:"}//${location.host}/signal`);
         socket.onopen = () => setStatus("Connected to signaling server...");
         socket.onmessage = event => {
@@ -371,6 +471,11 @@ video:not(.live){visibility:hidden}.cam-off video{visibility:hidden}
           if (track) track.enabled = desired;
         }
         enabled[kind] = desired;
+        if (kind === "audio") {
+          localVideo.parentElement.classList.toggle("mic-off", !desired);
+          if (addedTrack) watchVolume(localVideo.parentElement, addedTrack);
+        }
+        for (const id of participants.keys()) sendState(id);
         if (kind === "video" && stream) localVideo.parentElement.classList.toggle("cam-off", !desired);
         button.setAttribute("aria-pressed", String(desired));
         button.textContent = `${kind === "video" ? "Camera" : "Microphone"} ${desired ? "on" : "off"}`;
@@ -412,7 +517,12 @@ video:not(.live){visibility:hidden}.cam-off video{visibility:hidden}
         setStatus("Could not send message. Please rejoin the call.");
       }
     });
-    document.getElementById("chat-open").addEventListener("click", () => document.querySelector(".chat").classList.toggle("open"));
+    chatOpen.addEventListener("click", () => {
+      chatPanel.classList.toggle("open");
+      delete chatOpen.dataset.unread;
+      chatLog.scrollTop = chatLog.scrollHeight;
+    });
+    document.getElementById("chat-close").addEventListener("click", () => chatPanel.classList.remove("open"));
     document.getElementById("logout").addEventListener("click", async () => {
       try {
         const response = await fetch("/logout", { method: "POST" });
@@ -440,7 +550,10 @@ video:not(.live){visibility:hidden}.cam-off video{visibility:hidden}
         }
         if (!response.ok) throw new Error("Session request failed");
         const user = await response.json();
-        document.getElementById("identity").textContent = `Signed in as ${user.name || user.login || user.email || "user"}`;
+        const who = document.createElement("span");
+        who.className = "who";
+        who.textContent = user.name || user.login || user.email || "user";
+        document.getElementById("identity").replaceChildren(who);
         const me = { name: user.name || user.login || "You", picture: user.picture || user.avatar_url };
         document.getElementById("identity").prepend(avatar(me));
         if (!localVideo.parentElement.querySelector(".big")) {
@@ -450,6 +563,7 @@ video:not(.live){visibility:hidden}.cam-off video{visibility:hidden}
         }
         login.hidden = true;
         app.hidden = false;
+        errorBox.hidden = true;
       } catch (error) {
         console.error("Session check failed:", error);
         showError("Could not check your session. Please refresh the page.");

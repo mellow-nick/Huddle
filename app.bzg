@@ -1,10 +1,19 @@
 include("lib/http.bzg");
 include("config.bzg");
 
-var server = http(443, 16, 8, 0, 16);
+// Codespaces provides HTTPS, so the app itself listens on plain HTTP port 8080.
+// Keep-alive is 0 because login redirects stay open when it is on.
+var server = http(8080, 0, 8, 0, 16);
 var maxParticipants = 8;
 var participantSessions = [null, null, null, null, null, null, null, null];
 var participantInfo = [null, null, null, null, null, null, null, null];
+
+// The Codespaces proxy can replace the browser's Origin header with localhost.
+function isAllowedOrigin(origin) {
+    return origin == baseUrl ||
+        origin == "http://localhost:8080" || origin == "https://localhost:8080" ||
+        origin == "http://localhost" || origin == "https://localhost";
+}
 
 function isSuccess(response) {
     if (response == null) {
@@ -111,7 +120,7 @@ server.get = function (path, request) {
 server.post = function (path, request) {
     server.addHeader("Cache-Control: no-store");
     if (path == "/logout") {
-        if (server.getHeader("Origin") != baseUrl) {
+        if (!isAllowedOrigin(server.getHeader("Origin"))) {
             server.sendResponse("Invalid request origin.", "text/plain", 403);
         } else {
             var sessionId = server.getCookie("bsl_session");
@@ -136,7 +145,7 @@ server.post = function (path, request) {
 
 server.onConnect = function (clientId, path) {
     var profileJson = server.oauthSessionGet();
-    if (path != "/signal" || server.getHeader("Origin") != baseUrl || profileJson == null) {
+    if (path != "/signal" || !isAllowedOrigin(server.getHeader("Origin")) || profileJson == null) {
         server.close(clientId);
     } else {
         var profile = parseJSON(profileJson);
@@ -202,9 +211,5 @@ server.onDisconnect = function (clientId) {
     gc();
 };
 
-if (server.enableTLS(certificatePath, privateKeyPath) == -1) {
-    print("TLS setup failed; the video call server was not started.");
-} else {
-    print("Open " + baseUrl);
-    server.run();
-}
+print("Open " + baseUrl);
+server.run();

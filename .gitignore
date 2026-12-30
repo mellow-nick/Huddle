@@ -6,3 +6,6 @@ cert/*.key
 .DS_Store
 Thumbs.db
 .vscode/
+
+# BSL packages, restored by bzg install
+lib/
