@@ -10,6 +10,7 @@ Huddle is a video call and chat app for up to eight people. Users sign in with G
 | Jethro M. Marata | JETHRO MARATA | UI redesign, setup, testing, documentation |
 | Lover Theo C,Tyco| Rocklee Tayco | UI redesign, setup, testing, documentation |
 | ARLYN JEAN MAHAWAN | README | UI redesign, setup, testing, documentation |
+| Israel H. Tan| BeTan-17548 | UI redesign, setup, testing, documentation |
 
 
 
